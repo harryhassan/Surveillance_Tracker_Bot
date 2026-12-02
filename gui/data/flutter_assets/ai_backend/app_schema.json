@@ -1,0 +1,61 @@
+{
+  "app": "Surveillance Robot Dashboard",
+  "screens": {
+    "dashboard": {
+      "description": "Database analytics overview: people per day, activity charts, busiest day",
+      "aliases": ["dashboard", "analytics", "statistics", "stats", "overview", "database", "charts"]
+    },
+    "activity_records": {
+      "description": "Historical activity database records table (search, filters)",
+      "aliases": ["activity records", "activity history", "records", "record", "table", "history", "historical"]
+    },
+    "ros_launcher": {
+      "description": "ROS2 process launcher and terminals (start/stop processes, logs)",
+      "aliases": ["launcher", "terminal", "terminals", "console", "logs", "processes"]
+    },
+    "ros_camera": {
+      "description": "Live surveillance camera feed (overhead and robot camera)",
+      "aliases": ["camera", "cameras", "video", "feed", "cctv"]
+    },
+    "ros_yolo": {
+      "description": "YOLO person detection feed with the current activity",
+      "aliases": ["yolo", "detection", "detections", "perception"]
+    },
+    "ros_map": {
+      "description": "2D map with robot position, paths and goals",
+      "aliases": ["map", "maps", "position", "location", "paths", "where"]
+    },
+    "ros_activity": {
+      "description": "Live activity log of this session (Walking, Running, Staying episodes)",
+      "aliases": ["activity log", "activity", "activities", "episodes", "alerts"]
+    },
+    "ros_status": {
+      "description": "System status: topic health, publishers, rates",
+      "aliases": ["status", "health", "topics", "diagnostics"]
+    },
+    "ros_drive": {
+      "description": "Manual driving with keyboard/buttons and the robot camera",
+      "aliases": ["drive", "driving", "manual", "teleop", "control", "joystick"]
+    }
+  },
+  "processes": {
+    "rosbridge": {"label": "ROS Bridge", "aliases": ["rosbridge", "ros bridge", "bridge", "websocket"]},
+    "gazebo": {"label": "Gazebo Simulation", "aliases": ["gazebo", "simulation", "simulator", "sim", "world"]},
+    "cam_compress": {"label": "Camera Compress", "aliases": ["camera compress", "compressor", "compression"]},
+    "localization": {"label": "AMCL Localization", "aliases": ["localization", "localisation", "amcl"]},
+    "custom_nav": {"label": "Custom Navigation", "aliases": ["navigation", "nav", "planner", "path following", "controller"]},
+    "yolo": {"label": "YOLO Perception", "aliases": ["yolo", "perception", "detector"]},
+    "db_api": {"label": "Analytics API", "aliases": ["analytics api", "database api", "db api", "analytics server"]},
+    "rviz": {"label": "RViz", "aliases": ["rviz"]},
+    "mock": {"label": "Mock Data (testing)", "aliases": ["mock", "mock data", "fake data", "test data"]}
+  },
+  "actions": {
+    "navigate": "Open a screen. Fields: screen (a key of screens).",
+    "start_process": "Start a ROS process in WSL. Fields: process (a key of processes).",
+    "stop_process": "Stop a ROS process. Fields: process (a key of processes).",
+    "start_all": "Start the standard set of processes (Start All). No fields.",
+    "stop_all": "Stop every running process. No fields.",
+    "send_goal": "Send the robot to a point on the map, in metres (map frame). Fields: x, y (numbers).",
+    "stop_robot": "Stop the robot immediately (zero velocity). No fields."
+  }
+}
