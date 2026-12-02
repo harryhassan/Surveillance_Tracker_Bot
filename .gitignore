@@ -1,0 +1,22 @@
+# ROS 2 colcon build/install/log (contains WSL Linux symlinks; rebuild via colcon build --symlink-install)
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+ros2_ws/*.pt
+ros2_ws/.*.pt*
+
+# Flutter ephemeral / intermediate caches (keep gui/ compiled EXE and flutter_ui/build/web/)
+flutter_ui/.dart_tool/
+flutter_ui/build/windows/
+flutter_ui/build/test_cache/
+flutter_ui/windows/flutter/ephemeral/
+
+# Legacy binary backup
+gui_legacy/
+
+# Python / IDE caches
+**/__pycache__/
+**/.pytest_cache/
+*.pyc
+.DS_Store
+Thumbs.db
