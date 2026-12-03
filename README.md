@@ -44,7 +44,29 @@ Or switch controller mode to receding-horizon MPC:
 - `.\launch_project.ps1 -Mode gui` — Launch `gui\surveillance_app.exe` and control nodes individually via its Launcher screen (after running `-Mode sync`).
 
 ### Optional: Analytics DB & AI Commander Backend
-Run inside WSL Ubuntu-24.04 once if using the GUI Launcher's **Database API** (`:8000`) or **AI Commander** (`:5050`) cards:
+Run inside WSL2 (from the repository root) once if using the GUI Launcher's **Database API** (`:8000`) or **AI Commander** (`:5050`) cards:
 ```bash
-bash "/mnt/c/Users/harry/Desktop/Semester 5/Internet Of Things/Project/Surveillance_Tracker_Bot/scripts/setup_backend_wsl.sh"
+bash ./scripts/setup_backend_wsl.sh
 ```
+
+---
+
+## Sharing & First-Time Setup on Another PC
+
+All scripts and the Flutter GUI resolve paths dynamically relative to the cloned folder (no hardcoded user paths). Anyone on Windows 11 with **WSL2 (`Ubuntu-24.04`)**, **ROS 2 Jazzy**, and **Gazebo Harmonic** can run the project as follows:
+
+1. **Clone the repository:**
+   ```powershell
+   git clone https://github.com/harryhassan/Surveillance_Tracker_Bot.git
+   cd Surveillance_Tracker_Bot
+   ```
+2. **Sync & build the ROS 2 workspace inside WSL2 (one-time per update):**
+   ```powershell
+   .\launch_project.ps1 -Mode sync
+   ```
+   *(If your WSL distro has a different name, pass `-Distro <YourDistroName>` or set `$env:SURVEILLANCE_WSL_DISTRO = "<YourDistroName>"` before running.)*
+3. **Run the project:**
+   - **Full stack + GUI:** `.\launch_project.ps1 -Mode full`
+   - **Auto-Map mode:** `.\launch_project.ps1 -Mode auto`
+   - **GUI only:** double-click `gui\surveillance_app.exe` (or run `.\launch_project.ps1 -Mode gui`) and use the **Launcher** tab to start individual nodes.
+   - **Web UI:** `.\launch_project.ps1 -Mode web` (opens `http://localhost:8085`)

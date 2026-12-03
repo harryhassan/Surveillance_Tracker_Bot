@@ -7,8 +7,39 @@ class WslLauncher {
   bool get isSupported => Platform.isWindows;
   bool get isRunning => _proc != null;
 
-  static const _rosWsWin =
-      r'C:\Users\harry\Desktop\Semester 5\Internet Of Things\Project\Surveillance_Tracker_Bot\ros2_ws';
+  static String get _wslDistro {
+    final env = Platform.environment['SURVEILLANCE_WSL_DISTRO'];
+    return (env != null && env.trim().isNotEmpty) ? env.trim() : 'Ubuntu-24.04';
+  }
+
+  static String _resolveRosWsWin() {
+    final override = Platform.environment['SURVEILLANCE_ROS_WS'];
+    if (override != null &&
+        override.trim().isNotEmpty &&
+        Directory(override.trim()).existsSync()) {
+      return override.trim();
+    }
+
+    final candidates = <Directory>[
+      File(Platform.resolvedExecutable).parent,
+      Directory.current,
+    ];
+
+    for (final start in candidates) {
+      var dir = start;
+      for (var i = 0; i < 6; i++) {
+        final direct = Directory('${dir.path}${Platform.pathSeparator}ros2_ws');
+        if (direct.existsSync()) return direct.path;
+        if (dir.path.endsWith('${Platform.pathSeparator}ros2_ws')) {
+          return dir.path;
+        }
+        final parent = dir.parent;
+        if (parent.path == dir.path) break;
+        dir = parent;
+      }
+    }
+    return '${Directory.current.path}${Platform.pathSeparator}ros2_ws';
+  }
 
   Future<String> startMode(String mode, {void Function(String)? onLog}) async {
     if (!Platform.isWindows) return 'Unsupported platform';
@@ -27,9 +58,12 @@ class WslLauncher {
           'bridge_clock:=true robot:=true localization:=true nav:=true rosbridge:=true yolo:=true rviz:=true';
     }
 
+    final rosWsWin = _resolveRosWsWin();
+    final distro = _wslDistro;
+
     _proc = await Process.start(
       'wsl',
-      ['-d', 'Ubuntu-24.04', '--cd', _rosWsWin, 'bash', '-lc', bashCmd],
+      ['-d', distro, '--cd', rosWsWin, 'bash', '-lc', bashCmd],
     );
 
     _proc!.stdout.transform(utf8.decoder).listen((chunk) {
@@ -54,7 +88,7 @@ class WslLauncher {
     if (Platform.isWindows) {
       await Process.run('wsl', [
         '-d',
-        'Ubuntu-24.04',
+        _wslDistro,
         'bash',
         '-lc',
         'pkill -INT -f auto_map_manager 2>/dev/null || true; '

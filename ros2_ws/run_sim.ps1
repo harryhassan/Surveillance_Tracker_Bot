@@ -7,10 +7,10 @@ The action to perform: 'launch' (default), 'mapping', 'nav', 'full', 'rqt', 'sta
 #>
 param(
     [ValidateSet("launch", "mapping", "nav", "full", "rqt", "standalone", "build", "test", "topics", "bash")]
-    [string]$Task = "launch"
+    [string]$Task = "launch",
+    [string]$Distro = $(if ($env:SURVEILLANCE_WSL_DISTRO) { $env:SURVEILLANCE_WSL_DISTRO } else { "Ubuntu-24.04" })
 )
 
-$Distro = "Ubuntu-24.04"
 $GpuEnv = "export GALLIUM_DRIVER=d3d12 && export MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA"
 $RosEnv = "export ROS_DOMAIN_ID=30 && source /opt/ros/jazzy/setup.bash"
 

@@ -1,5 +1,5 @@
 param(
-    [string]$Distro = "Ubuntu-24.04"
+    [string]$Distro = $(if ($env:SURVEILLANCE_WSL_DISTRO) { $env:SURVEILLANCE_WSL_DISTRO } else { "Ubuntu-24.04" })
 )
 
 $ScriptWinPath = Join-Path $PSScriptRoot "install_nav_to_wsl.sh"

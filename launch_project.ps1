@@ -17,13 +17,13 @@ param(
     [ValidateSet("full", "sim", "mapping", "auto", "nav", "gui", "web", "sync", "test")]
     [string]$Mode = "full",
     [ValidateSet("hybrid", "mpc")]
-    [string]$ControllerMode = "hybrid"
+    [string]$ControllerMode = "hybrid",
+    [string]$Distro = $(if ($env:SURVEILLANCE_WSL_DISTRO) { $env:SURVEILLANCE_WSL_DISTRO } else { "Ubuntu-24.04" })
 )
 
 $Root = $PSScriptRoot
 $RosWs = Join-Path $Root "ros2_ws"
 $GuiExe = Join-Path $Root "gui\surveillance_app.exe"
-$Distro = "Ubuntu-24.04"
 $GpuEnv = "export GALLIUM_DRIVER=d3d12 && export MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA"
 $RosEnv = "export ROS_DOMAIN_ID=30 && source /opt/ros/jazzy/setup.bash"
 
